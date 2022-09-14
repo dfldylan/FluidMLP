@@ -1,0 +1,10 @@
+{
+  "datasets_folder": "",
+  "model_folder": "",
+  "tensorboard_folder": "",
+
+  "learning_rate": 0.001,
+
+  "mlp_units": [16, 32, 64, 128, 512, 1024],
+  "mlp_back_units": [512, 128, 64, 32, 16, 8]
+}
