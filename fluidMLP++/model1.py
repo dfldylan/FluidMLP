@@ -31,15 +31,15 @@ class Model(tf.keras.Model):
             fluid_pure_feature = mlp(tf.concat((fluid_pos, fluid_pure_feature), axis=1))
 
         pred = self.last_fcn(fluid_pure_feature) + [0, -9.8, 0]
-        return pred
+        return pred, fluid_mask
 
-    def loss(self, pred, truth):
-        return tf.reduce_mean(tf.square(pred - truth))
+    def loss(self, pred, truth, fluid_mask):
+        return tf.reduce_mean(tf.square(pred - truth[fluid_mask]))
 
     def train(self, inputs, outputs, optimizer):
         with tf.GradientTape() as t:
-            pred = self.pred(inputs)
-            current_loss = self.loss(pred, outputs)
+            pred, fluid_mask = self.pred(inputs)
+            current_loss = self.loss(pred, outputs, fluid_mask)
             grads = t.gradient(current_loss, self.trainable_variables)
             optimizer.apply_gradients(zip(grads, self.trainable_variables))
         return current_loss
