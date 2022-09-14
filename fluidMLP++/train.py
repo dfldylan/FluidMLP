@@ -1,10 +1,11 @@
+import sys
+sys.path.append('..')
 import os
 import json
 
 import tensorflow as tf
 from dataset import DataSet
 from model1 import Model
-from utils.set_dir import set_dir
 
 global_step = -1
 config_json = r'./config.json'
