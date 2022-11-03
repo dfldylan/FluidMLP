@@ -1,7 +1,7 @@
 from model import *
 from main.dataset import *
 from main import config as cfg
-from utils.hash import hash
+from utils.hash import hash_file
 import shutil
 import multiprocessing as mp
 
@@ -75,7 +75,7 @@ if __name__ == '__main__':
         # prepare
         fps = int(start_csv.split(r'/')[-1].split(r'.')[0].split(r'_')[-1])
         # fast mode start
-        id = hash(start_csv)
+        id = hash_file(start_csv)
         print(id, start_csv)
         pred_folder = r'./pred/' + id
         output_folder = os.path.join(output_folder_root, id)

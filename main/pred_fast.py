@@ -1,7 +1,7 @@
 from model import *
 from main.dataset import *
 from main import config as cfg
-from utils.hash import hash
+from utils.hash import hash_file
 import shutil
 import multiprocessing as mp
 from main.datasets_pred import *

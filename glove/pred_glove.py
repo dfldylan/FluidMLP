@@ -4,7 +4,7 @@ import pandas as pd
 from main.model import *
 from main.dataset import *
 from main import config as cfg
-from utils.hash import hash
+from utils.hash import hash_file
 import shutil
 import multiprocessing as mp
 

@@ -7,7 +7,7 @@ sys.path.append("..")
 import config as cfg
 from dataset import *
 from model import *
-from utils.hash import hash
+from utils.hash import hash_file
 
 start_csv_list = []
 for start_fps in range(1, 81, 10):
@@ -73,7 +73,7 @@ if __name__ == '__main__':
         # prepare
         fps = int(os.path.basename(start_csv).split('.')[0])
         # fast mode start
-        id = hash(start_csv)
+        id = hash_file(start_csv)
         print(id, start_csv)
 
         pred_folder = os.path.join(cfg.PRED_FOLDER, id)
