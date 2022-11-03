@@ -59,6 +59,19 @@ def get_fps_from_filename(filename):
     return int(os.path.basename(filename).split('.')[0])
 
 
+def save_csv(array, path):
+    df = pd.DataFrame(data=array, columns=['pos0', 'pos1', 'pos2', 'vel0', 'vel1', 'vel2', 'mass'])
+    df.to_csv(path, index=False)
+
+
+def save_pred_csv(array, path):
+    df = pd.DataFrame(data=array,
+                      columns=['pos0', 'pos1', 'pos2', 'vel0', 'vel1', 'vel2', 'mass', 'gt0', 'gt1', 'gt2', 'pred0',
+                               'pred1', 'pred2'])
+    df.to_csv(path, index=False)
+
+
 if __name__ == '__main__':
-    ret = get_data_from_file(r'D:\data\sample\scene1\1\all_particles_1.csv')
-    print(ret)
+    filename = r'/workdir/shunde_ws/datasets/0/1.csv'
+    # df = pd.read_csv(file_path, dtype=float)
+    print(os.path.dirname(filename))

@@ -1,0 +1,15 @@
+{
+  "datasets_folder": "/workdir/shunde_ws/datasets",
+  "model_folder": "/workdir/shunde_ws/archive/20221011/model",
+  "tensorboard_folder": "/workdir/shunde_ws/archive/20221011/tensorboard",
+  "allow_folder_rewrite": false,
+
+  "learning_rate": 0.001,
+  "dt": 0.004,
+  "is_random_rotate": false,
+
+  "pred_folder": "",
+  "is_log": true,
+  "pred_fps": 1,
+  "pred_single_folder": ""
+}

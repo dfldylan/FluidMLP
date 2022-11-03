@@ -2,8 +2,9 @@ import tensorflow as tf
 
 
 class Model(tf.keras.Model):
-    def __init__(self, mlp_units, mlp_back_units, trainable=True, *args, **kwargs):
+    def __init__(self, trainable=True, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        mlp_units, mlp_back_units = [16, 32, 64, 128, 512, 1024], [512, 128, 64, 32, 16, 8]
         self.mlp_list = []
         for mlp_cell in mlp_units:
             self.mlp_list.append(tf.keras.layers.Dense(mlp_cell, activation=tf.keras.activations.tanh,
