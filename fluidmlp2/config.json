@@ -1,15 +1,15 @@
 {
-  "datasets_folder": "/workdir/shunde_ws/datasets",
-  "model_folder": "/workdir/shunde_ws/archive/20220914/model",
-  "tensorboard_folder": "/workdir/shunde_ws/archive/20220914/tensorboard",
+  "datasets_folder": "/workdir/datasets/fluidmlp",
+  "model_folder": "./save/20220914/model",
+  "tensorboard_folder": "./save/20220914/tensorboard",
   "allow_folder_rewrite": false,
 
   "learning_rate": 0.001,
   "dt": 0.004,
   "is_random_rotate": true,
 
-  "pred_folder": "/workdir/shunde_ws/archive/20221011/pred",
+  "pred_folder": "",
   "is_log": true,
   "pred_fps": 1,
-  "pred_single_folder": "/workdir/shunde_ws/archive/20221011/pred_single"
+  "pred_single_folder": ""
 }

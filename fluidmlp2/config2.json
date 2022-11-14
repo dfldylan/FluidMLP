@@ -1,7 +1,7 @@
 {
-  "datasets_folder": "/workdir/shunde_ws/datasets",
-  "model_folder": "/workdir/shunde_ws/archive/20221011/model",
-  "tensorboard_folder": "/workdir/shunde_ws/archive/20221011/tensorboard",
+  "datasets_folder": "/workdir/datasets/fluidmlp",
+  "model_folder": "./save/20221011/model",
+  "tensorboard_folder": "./save/20221011/tensorboard",
   "allow_folder_rewrite": false,
 
   "learning_rate": 0.001,
