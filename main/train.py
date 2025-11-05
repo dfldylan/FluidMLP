@@ -1,6 +1,6 @@
 from model import *
-from main.dataset import *
-from main import config as cfg
+from dataset import *
+import config as cfg
 from multiprocessing.dummy import Pool
 
 global_step = -1
@@ -28,10 +28,8 @@ if __name__ == '__main__':
 
     while True:
         print('step ' + str(global_step + 1), end='...')
-        mask, center_particle, index, current_data = dataset.next_particles(pool)
-        _inputs = mask, center_particle[:, :6], current_data[:, :7]
-        _outputs = center_particle[:, 7:10]
-        current_loss = train(model, inputs=_inputs, outputs=_outputs, optimizer=optimizer)
+        data, label = dataset.next_particles()
+        current_loss = train(model, data=data, label=label, optimizer=optimizer)
 
         global_step += 1
         print(str(current_loss.numpy()), end='...')

@@ -14,7 +14,7 @@ class RotateClass:
         return x, y
 
 
-def build_data(table_data, voxel_size=None, no_out=False, dt=None, target_vel=False, random_rotate=False):
+def build_data(table_data, no_out=False, dt=None, target_vel=False, random_rotate=False):
     pos, vel, s_f = table_data[:, :3], table_data[:, 3:6], table_data[:, 7:8]
     if no_out:
         out = np.zeros_like(pos)
@@ -31,12 +31,8 @@ def build_data(table_data, voxel_size=None, no_out=False, dt=None, target_vel=Fa
         vel[:, 0], vel[:, 2] = rotate(vel[:, 0], vel[:, 2])
         out[:, 0], out[:, 2] = rotate(out[:, 0], out[:, 2])
 
-    if voxel_size:
-        voxel = np.floor(pos * (1 / voxel_size)).astype(int)
-    else:
-        voxel = np.zeros_like(pos)
-    data = np.concatenate([pos, vel, s_f, out, voxel], axis=1)
-    return data
+    data = np.concatenate([pos, vel, s_f], axis=1)
+    return data, out
 
 
 def get_data_from_file(file_path):
